@@ -4,8 +4,9 @@ com/ncombatlog/commands/CmdConfig.class
 com/ncombatlog/CombatRestrictionsListener.class
 com/ncombatlog/CombatManager.class
 com/ncombatlog/ConfigManager.class
-com/ncombatlog/CombatListener.class
 com/ncombatlog/DiscordWebhook.class
+com/ncombatlog/CombatListener.class
+com/ncombatlog/ShutdownListener.class
 com/ncombatlog/FileUpdater.class
 com/ncombatlog/commands/ReloadCommand.class
 com/ncombatlog/PlayerQuitListener.class

@@ -2,7 +2,7 @@
 # nCombatLog Main Configuration
 # ============================================
 
-config-version: 9 # DO NOT CHANGE!
+config-version: 10 # DO NOT CHANGE!
 
 # Combat duration (in seconds)
 # This is the time a player stays in combat after being hit.
@@ -29,13 +29,14 @@ combat-enter-particle: true
 # Loot Handling Options
 # ============================================
 
-# Drop player's inventory items on combat log death
-# true  → Items are dropped on the ground (like normal death)
-# false → Items are NOT dropped and will be deleted
+# Control inventory drops on combat-log death
+# true  → Use Minecraft's normal death-drop handling (including Curse of Vanishing
+#         and compatibility with other plugins that remove protected drops)
+# false → Suppress all drops and delete the inventory contents on death
 #
 # Note:
 # - This only applies when action-mode is 2 or 3
-# - If disabled, players will lose all items without drops
+# - When true, normal server death rules (including keepInventory) apply
 drop-item: true
 
 # ============================================

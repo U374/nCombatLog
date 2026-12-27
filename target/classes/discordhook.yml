@@ -2,7 +2,7 @@
 # nCombatLog Discord Webhook Configuration
 # ============================================
 
-config-version: 2 # DO NOT CHANGE!
+config-version: 3 # DO NOT CHANGE!
 
 # Enable or disable Discord logging
 enabled: false

@@ -6,7 +6,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.Location;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.inventory.ItemStack;
 
 import java.util.UUID;
 
@@ -31,15 +30,12 @@ public class PlayerQuitListener implements Listener {
         Player player = event.getPlayer();
         CombatManager manager = plugin.getCombatManager();
 
+        boolean shutdownDisconnect = plugin.isServerStopping()
+                || KickListener.consumeShutdownKick(player.getUniqueId());
+
         if (!manager.isInCombat(player)) return;
 
-        if (plugin.isServerStopping()) {
-            manager.remove(player);
-            return;
-        }
-
-        if (plugin.getKickedPlayers().contains(player.getUniqueId())) {
-            plugin.getKickedPlayers().remove(player.getUniqueId());
+        if (shutdownDisconnect) {
             manager.remove(player);
             return;
         }
@@ -59,18 +55,6 @@ public class PlayerQuitListener implements Listener {
 
         if (mode == 2 || mode == 3) {
 
-            boolean dropItems = plugin.getConfig().getBoolean("drop-item");
-
-            if (dropItems) {
-                for (ItemStack item : player.getInventory().getContents()) {
-                    if (item != null) {
-                        player.getWorld().dropItemNaturally(player.getLocation(), item);
-                    }
-                }
-            }
-
-            player.getInventory().clear();
-
             player.setNoDamageTicks(0);
             if (plugin.getConfig().getBoolean("summon-lightning-on-combat-log-death")) {
              spawnSafeLightning(player.getLocation());
@@ -79,6 +63,8 @@ public class PlayerQuitListener implements Listener {
         }
 
         manager.remove(player);
-        manager.remove(opponent);
+        if (opponent != null) {
+            manager.remove(opponent);
+        }
     }
 }

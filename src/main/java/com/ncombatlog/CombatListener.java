@@ -6,6 +6,7 @@ import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
@@ -62,20 +63,31 @@ public class CombatListener implements Listener {
         plugin.getCombatManager().tag(victim, attacker);
     }
 
-     @EventHandler
-  public void onDeath(PlayerDeathEvent event) {
-    Player dead = event.getEntity();
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onDeath(PlayerDeathEvent event) {
+        Player dead = event.getEntity();
 
-    UUID opponentUUID = plugin.getCombatManager().getLastOpponent(dead);
+        // Capture combat state before removing it. Combat-log deaths use
+        // Bukkit's normal death pipeline, allowing Minecraft and other plugins
+        // to apply their usual item-drop rules and protections.
+        boolean combatLogDeath = plugin.getCombatManager().isInCombat(dead);
 
-    plugin.getCombatManager().remove(dead);
-      
-    if (opponentUUID != null) {
-        Player opponent = Bukkit.getPlayer(opponentUUID);
-        if (opponent != null && opponent.isOnline()) {
-            plugin.getCombatManager().remove(opponent);
-            opponent.sendMessage(plugin.getConfigManager().getMessage("combat-end"));
+        if (combatLogDeath && !plugin.getConfig().getBoolean("drop-item")) {
+            // Keep the existing config behavior: no drops and inventory lost,
+            // even if the server's keepInventory gamerule is enabled.
+            event.setKeepInventory(false);
+            event.getDrops().clear();
+        }
+
+        UUID opponentUUID = plugin.getCombatManager().getLastOpponent(dead);
+        plugin.getCombatManager().remove(dead);
+
+        if (opponentUUID != null) {
+            Player opponent = Bukkit.getPlayer(opponentUUID);
+            if (opponent != null && opponent.isOnline()) {
+                plugin.getCombatManager().remove(opponent);
+                opponent.sendMessage(plugin.getConfigManager().getMessage("combat-end"));
+            }
         }
     }
-}
 }

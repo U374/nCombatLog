@@ -5,9 +5,6 @@ import com.ncombatlog.commands.ReloadCommand;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
 
 public class NCombatLog extends JavaPlugin {
 
@@ -18,7 +15,6 @@ public class NCombatLog extends JavaPlugin {
     private DiscordWebhook discordWebhook;
 
     private boolean stopping = false;
-    private final Set<UUID> kickedPlayers = new HashSet<>();
 
     @Override
     public void onEnable() {
@@ -39,6 +35,7 @@ public class NCombatLog extends JavaPlugin {
         Bukkit.getPluginManager().registerEvents(new CombatListener(this), this);
         Bukkit.getPluginManager().registerEvents(new PlayerQuitListener(this), this);
         Bukkit.getPluginManager().registerEvents(new KickListener(this), this);
+        Bukkit.getPluginManager().registerEvents(new ShutdownListener(this), this);
 
         // Combat restrictions listener
         CombatRestrictionsListener combatRestrictionsListener = new CombatRestrictionsListener(this);
@@ -60,8 +57,6 @@ public class NCombatLog extends JavaPlugin {
             getLogger().warning("Command 'ncombatlog' not found in plugin.yml!");
         }
 
-        // manage kicked players
-        Bukkit.getScheduler().runTaskTimer(this, () -> kickedPlayers.clear(), 20L * 60, 20L * 60);
 
         getLogger().info("nCombatLog by nRealParadox enabled!");
     }
@@ -97,7 +92,8 @@ public class NCombatLog extends JavaPlugin {
         return stopping;
     }
 
-    public Set<UUID> getKickedPlayers() {
-        return kickedPlayers;
+    public void markServerStopping() {
+        stopping = true;
     }
+
 }
