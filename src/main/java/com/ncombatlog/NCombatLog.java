@@ -40,6 +40,7 @@ public class NCombatLog extends JavaPlugin {
         // Combat restrictions listener
         CombatRestrictionsListener combatRestrictionsListener = new CombatRestrictionsListener(this);
         Bukkit.getPluginManager().registerEvents(combatRestrictionsListener, this);
+        Bukkit.getPluginManager().registerEvents(new RiptideBlockerListener(this), this);
 
         // init cmd
         if (getCommand("ncombatlogreload") != null) {

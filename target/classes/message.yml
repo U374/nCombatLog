@@ -1,4 +1,4 @@
-config-version: 2 #DO NOT CHANGE!
+config-version: 3 #DO NOT CHANGE!
 
 
 prefix: "&7[&cCombatLog&7]"
@@ -9,3 +9,4 @@ combat-end: "&a✔ You are no longer in combat!"
 
 cannot-use-command: "&cYou cannot use commands while in combat!"
 cannot-use-pearl: "&cYou cannot use ender pearls while in combat!"
+cannot-use-riptide: "&cYou cannot use Riptide tridents while in combat!"

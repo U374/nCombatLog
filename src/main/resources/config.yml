@@ -2,7 +2,7 @@
 # nCombatLog Main Configuration
 # ============================================
 
-config-version: 10 # DO NOT CHANGE!
+config-version: 11 # DO NOT CHANGE!
 
 # Combat duration (in seconds)
 # This is the time a player stays in combat after being hit.
@@ -69,6 +69,10 @@ allow-to-pearl: true
 allowed-to-use-command: false
 # allow op to use command
 allow-commands-to-ops: false
+
+# Block Riptide trident activation while a player is in combat
+riptide-blocker:
+  enabled: true
 
 # ============================================
 # Ignored Damage Sources
