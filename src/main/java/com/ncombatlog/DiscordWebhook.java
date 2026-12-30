@@ -80,10 +80,8 @@ public class DiscordWebhook {
                     + "},"
                     + "{"
                     + "\"name\":\"📡 Connection\","
-                    + "\"value\":\"**Logger:** "
-                    + pingText(loggerPing)
-                    + "\\n**Opponent:** "
-                    + pingText(involvedPing) + "\","
+                    + "\"value\":\"**Logger:** " + pingText(loggerPing)
+                    + "\\n**Opponent:** " + pingText(involvedPing) + "\","
                     + "\"inline\":false"
                     + "},"
                     + "{"

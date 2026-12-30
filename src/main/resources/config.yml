@@ -72,7 +72,7 @@ allow-commands-to-ops: false
 
 # Block Riptide trident activation while a player is in combat
 riptide-blocker:
-  enabled: true
+  enabled: false
 
 # ============================================
 # Ignored Damage Sources
